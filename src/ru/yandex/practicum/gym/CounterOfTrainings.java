@@ -1,7 +1,5 @@
 package ru.yandex.practicum.gym;
 
-import java.util.Comparator;
-
 public class CounterOfTrainings implements Comparable<CounterOfTrainings> {
     private Coach coach;
     private int count;
