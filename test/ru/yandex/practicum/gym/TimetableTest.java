@@ -36,8 +36,18 @@ public class TimetableTest {
         Group groupAdult = new Group("Акробатика для взрослых", Age.ADULT, 90);
         TrainingSession thursdayAdultTrainingSession = new TrainingSession(groupAdult, coach,
                 DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
+        TrainingSession thursdayAdultTrainingSession2 = new TrainingSession(groupAdult, coach,
+                DayOfWeek.THURSDAY, new TimeOfDay(3, 0));
+        TrainingSession thursdayAdultTrainingSession3 = new TrainingSession(groupAdult, coach,
+                DayOfWeek.THURSDAY, new TimeOfDay(11, 0));
+        TrainingSession thursdayAdultTrainingSession4 = new TrainingSession(groupAdult, coach,
+                DayOfWeek.THURSDAY, new TimeOfDay(3, 0));
+
 
         timetable.addNewTrainingSession(thursdayAdultTrainingSession);
+        timetable.addNewTrainingSession(thursdayAdultTrainingSession2);
+        timetable.addNewTrainingSession(thursdayAdultTrainingSession3);
+        timetable.addNewTrainingSession(thursdayAdultTrainingSession4);
 
         Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
         TrainingSession mondayChildTrainingSession = new TrainingSession(groupChild, coach,
@@ -56,10 +66,14 @@ public class TimetableTest {
         Assertions.assertEquals(1, mondaySessions.size());
         Assertions.assertEquals(mondayChildTrainingSession, mondaySessions.get(0));
 
-        // Проверить, что за четверг вернулось два занятия в правильном порядке: сначала в 13:00, потом в 20:00
+        // Проверить, что за четверг вернулось два занятия в правильном порядке:
+        // сначала в 3:00, потом снова в 3:00 ,потом в 11:00, потом в 13:00, потом в 20:00
         List<TrainingSession> thursdaySessions = timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY);
-        Assertions.assertEquals(thursdayChildTrainingSession, thursdaySessions.get(0));
-        Assertions.assertEquals(thursdayAdultTrainingSession, thursdaySessions.get(1));
+        Assertions.assertEquals(thursdayAdultTrainingSession2, thursdaySessions.get(0));
+        Assertions.assertEquals(thursdayAdultTrainingSession4, thursdaySessions.get(1));
+        Assertions.assertEquals(thursdayAdultTrainingSession3, thursdaySessions.get(2));
+        Assertions.assertEquals(thursdayChildTrainingSession, thursdaySessions.get(3));
+        Assertions.assertEquals(thursdayAdultTrainingSession, thursdaySessions.get(4));
 
         // Проверить, что за вторник не вернулось занятий
         List<TrainingSession> tuesdaySessions = timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY);

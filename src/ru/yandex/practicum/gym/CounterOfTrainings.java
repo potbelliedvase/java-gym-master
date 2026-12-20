@@ -1,6 +1,8 @@
 package ru.yandex.practicum.gym;
 
-public class CounterOfTrainings {
+import java.util.Comparator;
+
+public class CounterOfTrainings implements Comparable<CounterOfTrainings> {
     private Coach coach;
     private int count;
 
@@ -15,5 +17,10 @@ public class CounterOfTrainings {
 
     public int getCount() {
         return count;
+    }
+
+    @Override
+    public int compareTo(CounterOfTrainings o) {
+        return Integer.compare(o.getCount(), this.getCount());
     }
 }
